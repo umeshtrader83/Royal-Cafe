@@ -1,0 +1,8 @@
+.env
+*.db*
+node_modules/
+*-small.jpg
+
+.env.*
+preview.png
+mobile.png

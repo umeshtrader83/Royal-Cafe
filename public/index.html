@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Churn — Shake Café Kuwait</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><button class="logo" data-a="home">CHURN<sup>®</sup></button>
+<nav><button data-a="shakes">Shakes</button><button data-a="menu">Menu</button><button data-a="ingredients">Ingredients</button><button data-a="visit">Visit</button><button data-a="book">Book a table</button><button data-a="reviews">Reviews</button></nav>
+<div class="actions"><button data-a="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="user">Sign in</span></button><button class="dark" data-a="bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>Bag <span id="count">0</span></button></div></header>
+<main><div class="word" aria-hidden="true">CHURN</div><section id="info"></section><section class="center"><div id="hero"></div><div id="picker"></div></section><aside id="builder"></aside></main>
+<section id="menu" class="paper">
+<div class="drips" aria-hidden="true"></div>
+<div class="label">The menu · Six thickshakes</div>
+<h2 class="poster">On the<br>counter</h2>
+<div id="filters"></div><div id="products" class="grid"></div>
+<p>Regular prices in KD · Contains dairy. Our kitchen handles nuts and gluten.</p>
+</section>
+<section id="ingredients" class="night">
+<div class="label">Inside the glass</div><h2 class="poster">What<br>goes in.</h2>
+<div class="grid" id="sources"></div>
+<div class="ticker" aria-hidden="true"></div>
+<div class="story"><div class="label">✦ The Churn</div><blockquote>A shake is a slow thing. Thick enough to stand a straw in, and worth the long way to the bottom of the glass.</blockquote><p>Every base is churned in small batches. Real fruit, roasted nuts and cocoa cookies go into the blender. Six flavours, one heavy glass.</p></div>
+</section>
+<footer id="visit" class="night">
+<div class="visitrow"><div><h2 class="poster">Be first<br>to the<br>next pour.</h2><p>Get the next flavour announcement by email.</p><form id="subscribe"><input type="email" required placeholder="your@email.com" name="email" aria-label="Email for new flavours"><button>Count me in</button></form></div>
+<svg class="glass" viewBox="0 0 140 250" aria-hidden="true"><defs><linearGradient id="shine"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient></defs><g fill="url(#shine)" stroke="#fff9"><path d="M10 18 Q20 156 59 175 Q70 196 58 212 L20 230 Q70 244 120 230 L82 212 Q70 196 81 175 Q120 156 130 18Z"/><ellipse cx="70" cy="18" rx="60" ry="9"/><path d="M25 24Q32 148 60 170L46 26M115 24Q108 148 80 170L94 26M61 27L70 171L79 27"/></g></svg>
+<div><h4>Visit</h4>Kuwait City, KW<h4>Hours</h4>Daily · 8 AM – 10 PM<br><button data-a="book">Book a table ↗</button></div>
+<div><h4>Explore</h4><button data-a="menu">Menu</button><button data-a="reviews">Reviews</button><button data-a="shakes">Back to top ↑</button></div></div>
+<div class="melt">CHURN</div>
+</footer>
+<dialog><button class="close" data-a="close" aria-label="Close">×</button><div id="content"></div><p id="error" role="alert"></p></dialog>
+<script type="module" src="/app.mjs"></script></body></html>
