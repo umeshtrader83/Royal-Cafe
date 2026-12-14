@@ -1,13 +1,10 @@
-process.env.DB=':memory:'
-process.env.PORT='3148'
-process.env.ADMIN_PASSWORD='temporary-demo-123'
 const {chromium}=require('playwright')
 ;(async()=>{
-await import('./server.mjs')
+const stop=await require('./test-server.cjs')()
 const browser=await chromium.launch({channel:'msedge'})
 try{
 const p=await browser.newPage({viewport:{width:1440,height:900}})
-p.setDefaultTimeout(3000)
+p.setDefaultTimeout(9000)
 p.on('pageerror',console.error)
 await p.goto('http://127.0.0.1:3148')
 await p.waitForTimeout(800)
@@ -27,6 +24,6 @@ await click('logout');await p.waitForSelector('dialog',{state:'hidden'});await c
 await fill('text','Excellent');await submit();await p.waitForSelector('article')
 console.log(await p.innerText('dialog'))
 await click('close');await p.setViewportSize({width:390,height:844});await p.screenshot({path:'mobile.png',fullPage:true})
-}finally{await browser.close()}
+}finally{await browser.close();await stop()}
 })().then(()=>process.exit(),e=>{console.error(e);process.exit(1)})
 

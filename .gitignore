@@ -6,3 +6,6 @@ node_modules/
 .env.*
 preview.png
 mobile.png
+
+.next/
+out/

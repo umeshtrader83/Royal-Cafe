@@ -162,3 +162,11 @@ footer.night{margin:0}
 @media(max-width:480px){nav{justify-content:space-between}nav button{font-size:clamp(10px,2.85vw,12px);padding:7px 3px}}
 @media(max-width:365px){#user{max-width:44px}.actions button{gap:4px}}
 @media(prefers-reduced-motion:reduce){.card,.source,.glass,.drips i{transform:none}.pour{display:none}}
+.store{--line:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);background:var(--bg);transition:background-color .5s,color .4s}
+#hero .art.leaving{animation:slideOut .65s ease-in forwards}
+#hero .leaving~.art{animation:slideIn .88s .11s cubic-bezier(.22,.8,.2,1) backwards}
+#info{animation:arrive .58s ease-out}
+@keyframes slideOut{to{opacity:0;transform:translateX(calc(-86% * var(--dir))) rotate(calc(-24deg * var(--dir))) scale(.86)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(calc(85% * var(--dir))) rotate(calc(12deg * var(--dir))) scale(.85)}}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
+#content[aria-busy=true]{pointer-events:none;opacity:.7}

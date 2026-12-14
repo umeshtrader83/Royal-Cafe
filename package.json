@@ -1,0 +1,12 @@
+{
+  "name":"royal-cafe","private":true,"version":"1.0.0",
+  "engines":{"node":">=24"},
+  "scripts":{
+    "dev":"next dev --hostname 127.0.0.1 -p 3031",
+    "build":"next build --webpack",
+    "start":"next start --hostname 127.0.0.1 -p 3031",
+    "test":"node test.cjs && node counter-test.cjs"
+  },
+  "dependencies":{"next":"16.5.1","react":"19.3.1","react-dom":"19.3.1"},
+  "devDependencies":{"playwright":"1.66.0","sharp":"0.35.6"}
+}

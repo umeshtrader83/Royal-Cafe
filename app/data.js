@@ -1,0 +1,5 @@
+export const lines=['Red, rich, a little wicked.','Slow-roasted. Fast gone.','Golden to the last drop.','A little fairground magic.','A spoonful of midnight.','Dark after dark.']
+export const tags=['Dark cherry,Vanilla bean,70% cacao','Pistachio,White chocolate,Sea salt','Banana,Toffee,Biscuit','Vanilla,Cotton candy','Purple yam,Coconut','Cocoa cookies,Malt,Fudge']
+export const sources=['Dark sweet cherries','Roasted pistachios','Freckled bananas','Spun sugar','Purple yam','Cocoa cookies']
+export const notes=['Pitted and folded into a ruby cherry ribbon.','Slow-roasted and ground into a smooth butter.','Ripe and sweet, paired with buttery toffee.','A cloud of pink and blue cotton candy.','Earthy, sweet ube blended with coconut milk.','Crushed into the shake for a deep cocoa crunch.']
+export const categories=['Fruit','Nut','Fruit','Candy','Root','Cookie']
