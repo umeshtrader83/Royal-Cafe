@@ -63,6 +63,7 @@ export default function Storefront(){
   let active=true
   const charge=new URLSearchParams(location.search).get('tap_id')
   async function init(){
+   if(location.search.includes("confirm=retry")){show("signin");setError("Please sign in after confirming your email.");history.replaceState({},"","/")}
    if(!charge){const user=await api('state');if(active)setState(user);return}
    const result=await api('verify',{id:charge})
    if(!active)return
@@ -106,6 +107,7 @@ export default function Storefront(){
    if(a==='order')Object.assign(b,{mode,items:cart,total,online:b.payment==='tap'})
    if(a==='review')b.rating=+b.rating
    const result=await api(a,b)
+   if(result.confirm){show('signin');setError('Check your inbox to confirm your email, then sign in. Your bag is saved.');return}
    if(a==='subscribe'){form.reset();return show('subscribe')}
    if(result.url)return location.assign(result.url)
    if(a==='order')save([])

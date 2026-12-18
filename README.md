@@ -1,17 +1,18 @@
 # Churn Kuwait
 
-Next.js App Router and React run the storefront. Next.js route handlers serve the existing JSON API and the Tap callback. A persistent Node.js host with writable storage is required for SQLite.
+Next.js App Router, React, Supabase Auth and PostgreSQL. The product catalogue remains in lib/menu.mjs. The shopping bag stays in the browser. Customers sign in with Supabase Auth. The admin password is server-only and its expiring sessions are held in Supabase.
 
 ## Setup
 
-Use Node.js 24 and pnpm 11. Run `pnpm install --frozen-lockfile`. Create a private .env file with ADMIN_PASSWORD set to a unique value of at least 12 characters. Keep an existing .env and cafe.db in the project root when upgrading.
+Use Node.js 24 and pnpm 11. Install with `pnpm install --frozen-lockfile`.
 
-- Run `pnpm dev` for development.
-- Run `pnpm build` followed by `pnpm start` for production.
-- Both commands use http://127.0.0.1:3031. Stop the previous server before switching modes.
-- Choose Sign in → Admin login for staff access. Refresh the account panel to check activity.
+1. Provide NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local. Put a unique ADMIN_PASSWORD of at least 12 characters in .env. Never commit either file.
+2. For this provisioned project, preserve the existing CAFE_STORE_SECRET from .env.local and use the same value on the server in every deployment. Never prefix this secret with NEXT_PUBLIC_. Back it up securely. The live database stores only its hash.
+3. **New Supabase projects only** — run `node --env-file=.env.local supabase/prepare.mjs` once. Apply the resulting supabase/setup.local.sql in the project SQL editor. The migration template has a placeholder and requires that preparation step. Do not reapply it to an existing project.
+4. In Authentication URL Configuration allow http://127.0.0.1:3031/auth/callback for local signups and your HTTPS origin plus /auth/callback for production. Set SITE_URL to that origin without a trailing slash in production. After confirming the email, a customer can also sign in manually.
+5. Run `pnpm dev` locally, or `pnpm build` then `pnpm start`. Both use http://127.0.0.1:3031. Choose Sign in → Admin login for staff access.
 
-The SQLite database defaults to cafe.db. Keep it on persistent storage and back it up using SQLite backup tools. This is a single-server build. For multiple instances migrate the records and sessions to a shared transactional database and replace process-local throttling with shared rate limits. The dashboard returns the latest 200 records.
+The proxy refreshes Supabase sessions. All data operations pass through Next.js and the cafe_store database function. Direct table access by anonymous and authenticated clients is disabled. The dashboard shows 200 recent records. Use a trusted proxy that sets the forwarded client address and shared rate limits when running multiple instances.
 
 ## Before accepting orders
 
@@ -21,6 +22,6 @@ Cash orders are recorded locally. Staff manage delivery manually. No courier dis
 
 For Tap, set SITE_URL to the public HTTPS origin without a trailing slash and TAP_SECRET to a test secret in .env. Proxy HTTPS to the loopback server, including POST /tap. Restart and test successful, declined, interrupted and duplicate callbacks. Confirm KNET and card availability with the merchant account before switching to live credentials. The server retrieves the charge and checks currency and amount before releasing a paid order. Failed or abandoned payments may remain pending and require reconciliation. Review authentication, logging, privacy, backup recovery and abuse controls before deployment.
 
-## Browser tests
+## Testing
 
-After a production build, run `pnpm test` with Microsoft Edge installed. The two suites start Next.js on port 3148 with an in-memory database and disabled online payments. They cover checkout, bookings, admin actions, reviews, the catalogue, filters and mobile interactions. Screenshots are ignored by Git.
+Run `node supabase/test.mjs` to exercise PostgreSQL permissions, booking capacity, verified reviews and staff sessions. After a build, run `pnpm test` with Edge installed. It uses an isolated local Auth and REST test server backed by PGlite on a random loopback port. No live authentication emails or payments are sent. SUPABASE_SERVER_URL is a server-only test override and should be unset in deployments.

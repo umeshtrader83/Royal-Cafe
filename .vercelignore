@@ -1,0 +1,16 @@
+.env
+.env.*
+.git
+.next
+.vercel
+node_modules
+*.db*
+*.tsbuildinfo
+*.jpg
+/*.png
+supabase/
+scripts/
+test*.cjs
+counter-test.cjs
+next-env.d.ts
+README.md

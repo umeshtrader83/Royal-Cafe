@@ -1,12 +1,30 @@
 {
-  "name":"royal-cafe","private":true,"version":"1.0.0",
-  "engines":{"node":">=24"},
-  "scripts":{
-    "dev":"next dev --hostname 127.0.0.1 -p 3031",
-    "build":"next build --webpack",
-    "start":"next start --hostname 127.0.0.1 -p 3031",
-    "test":"node test.cjs && node counter-test.cjs"
+  "name": "royal-cafe",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
   },
-  "dependencies":{"next":"16.5.1","react":"19.3.1","react-dom":"19.3.1"},
-  "devDependencies":{"playwright":"1.66.0","sharp":"0.35.6"}
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 -p 3031",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 -p 3031",
+    "test": "node test.cjs && node counter-test.cjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "1.66.0",
+    "sharp": "0.35.6",
+    "typescript": "^7.0.2"
+  }
 }

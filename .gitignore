@@ -9,3 +9,9 @@ mobile.png
 
 .next/
 out/
+
+supabase/setup.local.sql
+*.tsbuildinfo
+
+next-env.d.ts
+.vercel/
