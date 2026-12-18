@@ -8,7 +8,10 @@ node_modules
 *.tsbuildinfo
 *.jpg
 /*.png
-supabase/
+/supabase/*.sql
+/supabase/*.mjs
+/supabase/*.cjs
+/supabase/migrations/
 scripts/
 test*.cjs
 counter-test.cjs
