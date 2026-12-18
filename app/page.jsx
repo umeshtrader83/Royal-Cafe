@@ -75,7 +75,6 @@ export default function Storefront(){
   let active=true
   const charge=new URLSearchParams(location.search).get('tap_id')
   async function init(){
-   if(location.search.includes("confirm=retry")){show("signin");setError("Please sign in after confirming your email.");history.replaceState({},"","/")}
    if(!charge){const user=await api('state');if(active){sync(user);if(!user.name&&location.search.includes('signin=1'))show('signin')};return}
    const result=await api('verify',{id:charge})
    if(!active)return
@@ -107,8 +106,8 @@ export default function Storefront(){
    case 'remove':return save(cart.filter((_,i)=>i!==n))
    case 'explore':setPaused(true);setItem(fresh(n));return go('shakes')
    case 'Pickup':case 'Delivery':return setMode(a)
-   case 'bag':case 'register':case 'admin':case 'signin':return show(a)
-   case 'close':return show('')
+   case 'bag':case 'register':case 'signin':return show(a)
+   case 'close':resume.current='account';return show('')
    case 'logout':await api(a);location.replace('/');return
    case 'verify':await api(a,{id:x});return load('account')
    case 'update':await api(a,{id:n,status:rest.join(' ')});return load('account')
@@ -125,11 +124,17 @@ export default function Storefront(){
    if(a==='order')Object.assign(b,{mode,items:cart,total,online:b.payment==='tap'})
    if(a==='review')b.rating=+b.rating
    const result=await api(a,b)
-   if(result.confirm){show('signin');setError('Check your inbox to confirm your email, then sign in. Your bag is saved.');return}
    if(a==='subscribe'){form.reset();return show('subscribe')}
    if(result.url)return location.assign(result.url)
    if(a==='order')save([])
-   const next=['register','login'].includes(a)?resume.current:a==='review'?'reviews':'account'
+   const signedIn=['register','login'].includes(a)
+   if(signedIn&&result.role==='admin')return location.replace('/admin')
+   const next=signedIn?resume.current:a==='review'?'reviews':'account'
+   if(signedIn&&next==='account'){
+    resume.current='account'
+    if(!sync(await api('state'))){show('');history.replaceState({},'','/');go('shakes')}
+    return
+   }
    resume.current='account'
    await load(next)
   }catch(e){fail(e)}finally{setBusy(false)}

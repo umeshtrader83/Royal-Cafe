@@ -15,7 +15,7 @@ await fill('name','Test');await fill('email','a@b.co');await fill('password','te
 await fill('phone','55555555');await fill('address','Test');await submit()
 await p.waitForSelector('article');console.log(await p.innerText('dialog'))
 await click('close');await click('book');await fill('date',new Date(Date.now()+172800000).toISOString().slice(0,10));await fill('phone','55555555');await submit()
-await click('logout');await p.waitForSelector('dialog',{state:'hidden'});await click('account');await click('admin');await fill('email','staff@example.com');await fill('password','test123456');await submit();await p.waitForURL('**/admin');const tab=name=>p.getByRole('button',{name,exact:true}).click()
+await click('logout');await p.waitForSelector('dialog',{state:'hidden'});await click('account');await fill('email','staff@example.com');await fill('password','test123456');await submit();await p.waitForURL('**/admin');const tab=name=>p.getByRole('button',{name,exact:true}).click()
 await tab('Users');await p.waitForSelector('td:has-text("staff@example.com")')
 await tab('Products');await tab('+ Add product')
 await p.fill('.edit [name=name]','Test shake');await p.fill('.edit [name=category]','Fruit')

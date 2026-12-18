@@ -18,11 +18,11 @@ module.exports=async function testApi(){
  insert into auth.users values('00000000-0000-0000-0000-000000000001'); create function auth.uid() returns uuid language sql as 'select nullif(current_setting(''test.uid'',true),'''')::uuid';`)
  await db.exec(readFileSync('supabase/migrations/20261215_cafe.sql','utf8').replace('__CAFE_HASH__',createHash('sha256').update(proof).digest('hex')))
  await db.exec(readFileSync('supabase/migrations/20261218_shop.sql','utf8'))
- await db.query("insert into public.cafe_admin_invites(email) values($1)",[createHash('sha256').update(admin.email).digest('hex')])
- await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,$2,null)",[admin.id,admin.email])
+ await db.exec(readFileSync('supabase/migrations/20261218_accounts.sql','utf8'))
+ await db.query("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,null,$3)",[admin.id,admin.email,JSON.stringify({role:'admin'})])
  const pending=await db.query("select role from public.cafe_users where id=$1",[admin.id])
- if(pending.rows[0].role!=='user')throw Error('Unverified admin invitation')
- await db.query("update auth.users set email_confirmed_at=now() where id=$1",[admin.id])
+ if(pending.rows[0].role!=='user')throw Error('Unexpected default role')
+ await db.query("update public.cafe_users set role='admin' where id=$1",[admin.id])
  const server=http.createServer(async(req,res)=>{
   const path=req.url.split('?')[0]
   const actor=req.headers.authorization==='Bearer '+jwt?user:req.headers.authorization==='Bearer '+adminJwt?admin:null
@@ -55,5 +55,3 @@ module.exports=async function testApi(){
  process.env.CAFE_STORE_SECRET=proof
  return async()=>{server.close();await db.close()}
 }
-
-

@@ -10,6 +10,6 @@ export default async function Admin(){
  const {data:{user}}=await auth.auth.getUser()
  if(!user)redirect('/?signin=1')
  const {data,error}=await auth.rpc('cafe_store',{op:'identity',p:{},proof:process.env.CAFE_STORE_SECRET})
- if(error||!data?.admin)redirect('/')
+ if(error||data?.role!=='admin')redirect('/')
  return <Dashboard/>
 }

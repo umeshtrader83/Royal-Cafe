@@ -65,7 +65,7 @@ export default function Dashboard(){
  {tab==='Products'&&!editing&&<div className="tablebox"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
  <tbody>{products.filter(matches).map(p=><tr key={p.id}><td><div className="identity"><span style={{background:flavors[p.artwork][2]}}><Art id={p.artwork}/></span><div><b>{p.name}</b><small>{p.category}</small></div></div></td><td>{money(p.price)}</td><td>{p.stock??'Unlimited'}</td><td>{p.archived?'Deleted':!p.active?'Hidden':p.stock===0?'Sold out':'Listed'}</td>
  <td>{p.archived?<button onClick={()=>run('restore',p)}>Restore as hidden</button>:<><button onClick={()=>edit(p)}>Edit</button><button className="danger" onClick={()=>{if(confirm('Remove '+p.name+' from the store? Existing orders will be preserved.'))run('archive',p)}}>Delete</button></>}</td></tr>)}</tbody></table></div>}
- {tab==='Users'&&<div className="tablebox"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Verified</th><th>Joined</th></tr></thead><tbody>{users.filter(matches).map(u=><tr key={u.id}><td>{u.name||'—'}</td><td>{u.email}</td><td><b>{u.role}</b></td><td>{u.verified?'Yes':'Pending'}</td><td>{u.created_at.slice(0,10)}</td></tr>)}</tbody></table></div>}
+ {tab==='Users'&&<div className="tablebox"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead><tbody>{users.filter(matches).map(u=><tr key={u.id}><td>{u.name||'—'}</td><td>{u.email}</td><td><b>{u.role}</b></td><td>{u.created_at.slice(0,10)}</td></tr>)}</tbody></table></div>}
  {data&&!['Products','Users'].includes(tab)&&<div className="records" onClick={e=>{
   const action=e.target.closest('[data-a]')?.dataset.a
   if(!action)return
