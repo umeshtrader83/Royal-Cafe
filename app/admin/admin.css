@@ -1,0 +1,31 @@
+.office{--ink:#243c28;--line:#d9dfd6;background:#f7f6ef;color:var(--ink);min-height:100vh;font:15px Arial}
+.office .top,.office .tabs{display:flex;gap:12px;align-items:center;padding:16px 6%;background:#1b3326;color:#fff}
+.office .top b{font:italic 1000 30px Arial;letter-spacing:-2px;color:#d3e69e}
+.office .top div{margin-left:auto}
+.office .tabs{overflow:auto;padding-top:0}
+.office button{white-space:nowrap}
+.office .tabs [aria-pressed=true]{background:#d3e69e;color:#192f21}
+.office section{padding:30px 6%;max-width:1480px;margin:auto}
+.office h1{font:46px Georgia;letter-spacing:-2px;margin:12px 0}
+.office .solid,.office .dark{background:var(--ink);color:white}
+.office button:hover{background:#dee8c6;color:var(--ink)}
+.office .metrics,.office .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
+.office .metrics button,.office article,.office .edit,.office .tablebox{border:1px solid var(--line);background:white;padding:22px;border-radius:18px;margin-top:16px;text-align:left}
+.office .metrics button:first-child{background:#d3e69e}
+.office strong{display:block;font-size:30px;margin-top:18px}
+.office .tablebox{overflow:auto;padding:4px 14px}
+.office table{width:100%;border-collapse:collapse;white-space:nowrap}
+.office th,.office td{padding:14px;border-bottom:1px solid var(--line)}
+.office th,.office small{color:#637268;font-size:13px}
+.office small{display:block;margin-top:5px}
+.office .identity,.office .publish{display:flex;gap:12px;align-items:center}
+.office .identity span{width:50px;height:60px;border-radius:10px;overflow:hidden;padding:5px 8px}
+.office .danger,.office [role=alert]{color:#972929}
+.office .fields{grid-template-columns:1fr 1fr}
+.office input:not([type=checkbox]),.office select,.office textarea{background:#fff;border:1px solid #cdd4c7;border-radius:10px;padding:12px;margin:6px 0 10px;width:100%;min-width:0}
+.office input[type=search]{max-width:360px}
+.office article{overflow-wrap:anywhere}
+.office article button{margin-top:10px}
+.office .line{flex-wrap:wrap}
+@media(max-width:950px){.office .metrics{grid-template-columns:1fr 1fr}.office strong{font-size:22px}}
+@media(max-width:630px){.office .top span{display:none}.office .top{flex-wrap:wrap}.office .fields{grid-template-columns:1fr}.office section{padding:18px 4%}.office .metrics button{padding:14px;white-space:normal}.office strong{font-size:19px}}

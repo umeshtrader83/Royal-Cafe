@@ -4,20 +4,20 @@ import {Art,Button,money} from './ui'
 import {tags,categories,sources,notes} from './data'
 const story='A shake is a slow thing. Thick enough to stand a straw in, and worth the long way to the bottom of the glass.'
 const tones=id=>({'--tone':flavors[id][2],'--text':flavors[id][3]})
-export default function Catalog(){
+export default function Catalog({products}){
  const [filter,setFilter]=useState('All')
  return <>
  <section id="menu" className="paper">
  <div className="drips" aria-hidden="true">{Array.from({length:58},(_,i)=><i key={i} style={{height:Math.round(20+75*Math.sin(i*i*19.37+i*4.1)**2)+'%',flex:1+i%4}}/>)}</div>
- <div className="label">The menu · Six thickshakes</div>
+ <div className="label">The menu · Signature thickshakes</div>
  <h2 className="poster">On the<br/>counter</h2>
- <div id="filters">{['All',...new Set(categories)].map(x=><Button key={x} action={'filter '+x} onClick={()=>setFilter(x)} aria-pressed={filter===x}>{x}</Button>)}</div>
- <div id="products" className="grid">{lineup.map((id,i)=>{
- const [name,p,,,desc,word]=flavors[id]
- return <div key={id} className="card" style={tones(id)} hidden={filter!=='All'&&filter!==categories[i]}>
- <div className="display"><b aria-hidden="true">{word}</b><Art id={id} fruit/><Art id={id} fruit/><Art id={id}/></div>
- <div className="line"><small>{tags[i].split(',')[0]} thickshake</small><b>{money(p)}</b></div>
- <h3>{name}</h3><p>{desc}</p><div className="controls"><Button action={'explore '+id}>Explore flavour</Button><Button action={'quick '+id}>Add +</Button></div></div>
+ <div id="filters">{['All',...new Set(products.map(p=>p.category))].map(x=><Button key={x} action={'filter '+x} onClick={()=>setFilter(x)} aria-pressed={filter===x}>{x}</Button>)}</div>
+ <div id="products" className="grid">{products.map(({id,artwork,name,price:p,description:desc,category,stock})=>{
+ const word=flavors[artwork][5]
+ return <div key={id} className="card" style={tones(artwork)} hidden={filter!=='All'&&filter!==category}>
+ <div className="display"><b aria-hidden="true">{word}</b><Art id={artwork} fruit/><Art id={artwork} fruit/><Art id={artwork}/></div>
+ <div className="line"><small>{category} · {stock===null?'Thickshake':stock+' left'}</small><b>{money(p)}</b></div>
+ <h3>{name}</h3><p>{desc}</p><div className="controls"><Button action={'explore '+id}>Explore flavour</Button><Button disabled={stock===0} action={'quick '+id}>{stock===0?'Sold out':'Add +'}</Button></div></div>
  })}</div>
  <p>Regular prices in KD · Contains dairy. Our kitchen handles nuts and gluten.</p>
  </section>

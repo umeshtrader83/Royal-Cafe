@@ -170,3 +170,5 @@ footer.night{margin:0}
 @keyframes slideIn{from{opacity:0;transform:translateX(calc(85% * var(--dir))) rotate(calc(12deg * var(--dir))) scale(.85)}}
 @keyframes arrive{from{opacity:0;transform:translateY(18px)}}
 #content[aria-busy=true]{pointer-events:none;opacity:.7}
+
+#picker{flex-wrap:wrap}.card h3,.card p,#info p{overflow-wrap:anywhere}.card{display:flex;flex-direction:column}.card[hidden]{display:none}.controls{margin-top:auto}.display{flex:none;width:100%}

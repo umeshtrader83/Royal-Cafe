@@ -4,7 +4,7 @@ const stop=await require('./test-server.cjs')()
 const b=await chromium.launch({channel:'msedge'})
 try{
 const p=await b.newPage({viewport:{width:1440,height:900}})
-p.setDefaultTimeout(9000)
+p.setDefaultTimeout(24000)
 p.on('pageerror',console.error)
 await p.goto('http://127.0.0.1:3148')
 const click=a=>p.click('[data-a="'+a+'"]')

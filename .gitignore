@@ -15,3 +15,5 @@ supabase/setup.local.sql
 
 next-env.d.ts
 .vercel/
+
+supabase/shop.local.sql

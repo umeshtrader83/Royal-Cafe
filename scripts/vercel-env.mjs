@@ -12,7 +12,7 @@ const settings = {
   ...parseEnv(readFileSync('.env.local', 'utf8'))
 }
 const keys = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
-  'CAFE_STORE_SECRET', 'ADMIN_PASSWORD']
+  'CAFE_STORE_SECRET']
 for (const key of keys) {
   if (!settings[key]?.trim()) throw new Error('Missing ' + key)
 }

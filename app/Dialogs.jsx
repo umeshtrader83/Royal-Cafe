@@ -4,9 +4,9 @@ import {Button,money} from './ui'
 
 function Description({item}){
  const choices=item.picks.map((p,i)=>options[i][1][p])
- return <><b>{item.qty} × {flavors[item.id][0]}</b> · {money(price(item))}<p>{choices.concat(extras.filter((_,i)=>item.adds[i])).join(' / ')}</p></>
+ return <><b>{item.qty} × {item.name||flavors[item.id]?.[0]}</b> · {money(item.lineTotal??price(item))}<p>{choices.concat(extras.filter((_,i)=>item.adds[i])).join(' / ')}</p></>
 }
-function Record({row,admin}){
+export function Record({row,admin}){
  const {id,kind,status,data:d,email,charge}=row
  const flow=stages.filter(x=>d.mode!=='Pickup'||x!=='Out for delivery')
  const next=kind==='booking'?(status==='Pending'?'Confirmed':null):kind==='review'?(status==='Published'?'Hidden':'Published'):flow.includes(status)?flow[flow.indexOf(status)+1]:null
@@ -28,18 +28,18 @@ export default function Dialogs({view,close,state,cart,total,mode,error,busy}){
   else dialog.close()
  },[view])
  const reg=view==='register',admin=view==='admin'
- const titles={register:'Create account',admin:'Admin login',signin:'Sign in',bag:'Your bag',account:state.admin?'Café admin':'My account',checkout:mode,book:'Book a table',reviews:'Customer reviews',review:'Review Churn',subscribe:'You’re on the list',error:'Something went wrong'}
+ const titles={register:'Create account',admin:'Admin sign in',signin:'Sign in',bag:'Your bag',account:state.admin?'Café admin':'My account',checkout:mode,book:'Book a table',reviews:'Customer reviews',review:'Review Churn',subscribe:'You’re on the list',error:'Something went wrong'}
  return <dialog ref={ref} onCancel={close} aria-labelledby="title">
  <Button className="close" action="close" aria-label="Close">×</Button>
  <div id="content" key={view} aria-busy={busy}><h2 id="title">{titles[view]}</h2>
  {(reg||admin||view==='signin')&&<>
  <Form id={reg?'register':'login'} label={reg?'Register':'Sign in'}>
  {reg&&<label>Name<input name="name" required/></label>}
- {admin?<input type="hidden" name="email" value="admin"/>:<label>Email<input type="email" name="email" required/></label>}
+ <label>Email<input type="email" name="email" required/></label>
  <label>Password<input type="password" name="password" minLength={8} required/></label></Form>
  <Button action={reg||admin?'signin':'register'}>{reg||admin?'Customer sign in':'Create account'}</Button>
- {!admin&&<Button action="admin">Admin login</Button>}</>}
- {view==='bag'&&(cart.length?<>{cart.map((it,i)=><article key={i}><Description item={it}/><Button action={'remove '+i}>Remove</Button></article>)}
+ {!admin&&<Button action="admin">Admin sign in</Button>}</>}
+ {view==='bag'&&(cart.length?<>{cart.map((it,i)=><article key={i}><Description item={it}/>{!state.products?.some(p=>p.id===it.id&&(p.stock===null||p.stock>=it.qty))&&<strong>Unavailable · </strong>}<Button action={'remove '+i}>Remove</Button></article>)}
  <div className="group">{['Delivery','Pickup'].map(m=><Button key={m} action={m} className={mode===m?'dark':''}>{m}</Button>)}</div>
  <p>{mode==='Delivery'?'Delivery fee · 0.750 KD':'Pickup at Churn · Kuwait City'}</p><Button action="checkout" className="dark wide">Checkout · {money(total)}</Button></>:<><p>Your bag is empty.</p><Button action="menu" className="dark wide">Explore shakes</Button></>)}
  {view==='account'&&<><p>{state.name}</p><Button action="account">Refresh</Button><Button action="logout">Sign out</Button>
