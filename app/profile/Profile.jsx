@@ -1,10 +1,11 @@
 'use client'
 import {useState,useTransition} from 'react'
 import {useRouter} from 'next/navigation'
+import {useOrderUpdates} from './useOrderUpdates'
 import {Record} from '../Dialogs'
 import {api} from '../api-client'
 
-export default function Profile({name,email,rows}){
+export default function Profile({name,email,rows,topic}){
  const router=useRouter()
  const [refreshing,transition]=useTransition()
  const [saving,setSaving]=useState(false)
@@ -48,6 +49,8 @@ export default function Profile({name,email,rows}){
  }
 
  const orders=rows.filter(r=>r.kind==='order')
+ const active=orders.some(row=>!['Completed','Cancelled'].includes(row.status))
+ const live=useOrderUpdates(topic,active)
  const activity=rows.filter(r=>r.kind!=='order')
  return <div className="profile" onClick={action}>
   <div className="profile-top"><a className="logo" href="/">CHURN<sup>®</sup></a>
@@ -68,9 +71,10 @@ export default function Profile({name,email,rows}){
    </section>
    <section aria-busy={busy}>
     <div className="orders-heading"><h2>My orders</h2><button data-a="refresh" disabled={busy}>{refreshing?'Refreshing…':'Refresh'}</button></div>
+    {active&&<p className="order-sync">{live?'Live updates on':'Checking for updates automatically'}</p>}
     <div role="alert">{error}</div>
     {orders.length===0&&<p>No orders yet. <a href="/#menu">Explore the menu</a></p>}
-    {orders.map(row=><Record key={row.id} row={row}/>)}
+    <div aria-live="polite" aria-relevant="additions text">{orders.map(row=><Record key={row.id} row={row}/>)}</div>
     {activity.length>0&&<details className="other-activity"><summary>Bookings and reviews</summary>
      {activity.map(row=><Record key={row.id} row={row}/>)}</details>}
    </section>

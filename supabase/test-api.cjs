@@ -35,6 +35,10 @@ module.exports=async function testApi(){
    res.end(JSON.stringify(value))
   }
   try{
+   if(path==='/realtime/v1/api/broadcast'){
+    process.emit('test-order-broadcast',body.messages[0])
+    return send({})
+   }
    if(path==='/auth/v1/user'&&actor){
     if(req.method==='PUT'){
      if(actor!==user||body.current_password!==customerPassword)return send({message:'Invalid password'},400)

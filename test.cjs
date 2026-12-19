@@ -3,8 +3,26 @@ const {chromium}=require('playwright')
 const stop=await require('./test-server.cjs')()
 const browser=await chromium.launch({channel:'msedge'})
 try{
+async function customerPage(){
+ const page=await browser.newPage({viewport:{width:390,height:844}})
+ await page.routeWebSocket(/realtime\/v1\/websocket/,ws=>{
+  let topicName
+  function broadcast({topic,event,payload}){
+   if(topicName==='realtime:'+topic)ws.send(JSON.stringify([null,null,topicName,'broadcast',{type:'broadcast',event,payload}]))
+  }
+  process.on('test-order-broadcast',broadcast)
+  ws.onClose(()=>process.off('test-order-broadcast',broadcast))
+  ws.onMessage(raw=>{
+   const [join,ref,topic,event]=JSON.parse(raw.toString())
+   if(event==='phx_join')topicName=topic
+   ws.send(JSON.stringify([join,ref,topic,'phx_reply',{status:'ok',response:{postgres_changes:[]}}]))
+  })
+ })
+ return page
+}
 const p=await browser.newPage({viewport:{width:1440,height:900}})
 p.setDefaultTimeout(24000)
+await p.routeWebSocket(/realtime\/v1\/websocket/,ws=>ws.close())
 p.on('pageerror',console.error)
 await p.goto('http://127.0.0.1:3148')
 await p.waitForTimeout(800)
@@ -49,7 +67,22 @@ await p.locator('tr:has-text("Test shake")').getByText('Delete').click()
 await p.waitForSelector('td:has-text("Deleted")')
 await tab('Bookings')
 await click('update 2 Confirmed');await p.waitForSelector('text=Confirmed');await p.getByRole('button',{name:'Orders',exact:true}).click()
-for(const step of ['Preparing','Ready','Out for delivery','Completed'])await click('update 1 '+step)
+const customer=await customerPage()
+await customer.goto('http://127.0.0.1:3148/?signin=1')
+await customer.fill('dialog [name=email]','a@b.co')
+await customer.fill('dialog [name=password]','test123456')
+await customer.click('dialog form button')
+await customer.waitForSelector('dialog',{state:'hidden'})
+await customer.click('[data-a="account"]')
+await customer.waitForSelector('text=Live updates on',{timeout:12000})
+await customer.click('summary:has-text("Change password")')
+for(const step of ['Preparing','Ready','Out for delivery','Completed']){
+ await click('update 1 '+step)
+ await customer.waitForSelector('article:has-text("'+step+'")',{timeout:4500})
+ console.log('Customer received',step)
+}
+await customer.waitForSelector('details[open] input')
+await customer.close()
 await p.waitForSelector('text=Completed',{timeout:1000}).catch(()=>{})
 console.log(await p.innerText('.records'))
 await click('logout');await p.waitForURL('http://127.0.0.1:3148/');await click('reviews');await click('review');await fill('email','a@b.co');await fill('password','test123456');await submit()
