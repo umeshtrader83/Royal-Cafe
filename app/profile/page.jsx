@@ -5,7 +5,7 @@ import {orderTopic} from '../../lib/order-events.mjs'
 import Profile from './Profile'
 import './profile.css'
 
-export const metadata={title:'My profile · Churn',robots:{index:false}}
+export const metadata={title:'My profile · Royal Cafe',robots:{index:false}}
 
 export default async function ProfilePage(){
  const client=createClient(await cookies())

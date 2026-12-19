@@ -49,7 +49,7 @@ export default function Dashboard(){
  const records=(tab==='Overview'?pending:rows.filter(r=>r.kind===tab.toLowerCase().slice(0,-1))).filter(matches)
  const completed=orders.filter(x=>x.status==='Completed').reduce((sum,x)=>sum+x.data.total,0)
  return <div className="office">
- <div className="top"><b>CHURN<sup>®</sup></b><span>Café admin</span><div>{data?.name}</div><button data-a="logout" onClick={()=>run('logout')}>Sign out ↗</button></div>
+ <div className="top"><b>Royal Cafe</b><span>Café admin</span><div>{data?.name}</div><button data-a="logout" onClick={()=>run('logout')}>Sign out ↗</button></div>
  <div className="tabs">{tabs.map(t=><button key={t} aria-pressed={t===tab} onClick={()=>go(t)}>{t}</button>)}</div>
  <section>
  <div className="line"><h1>{tab}</h1><div><button onClick={()=>run()} disabled={busy}>↻ Refresh</button>{tab==='Products'&&!editing&&<button className="solid" onClick={()=>edit({})}>+ Add product</button>}</div></div>

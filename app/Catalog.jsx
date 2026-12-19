@@ -25,6 +25,6 @@ export default function Catalog({products}){
  <div className="label">Inside the glass</div><h2 className="poster">What<br/>goes in.</h2>
  <div className="grid" id="sources">{lineup.map((id,i)=><div key={id} className="source" style={tones(id)}><b aria-hidden="true">0{i+1}</b><Art id={id} fruit/><h3>{sources[i]}</h3><p>{notes[i]}</p></div>)}</div>
  <div className="ticker" aria-hidden="true">{[0,1].map(k=><div key={k}>{lineup.map(id=><span key={id} style={{color:flavors[id][2]}}>{flavors[id][5]} ✦ </span>)}</div>)}</div>
- <div className="story"><div className="label">✦ The Churn</div><blockquote>{story.split(' ').map((w,i)=><span key={i}>{w} </span>)}</blockquote><p>Every base is churned in small batches. Real fruit, roasted nuts and cocoa cookies go into the blender. Six flavours, one heavy glass.</p></div>
+ <div className="story"><div className="label">✦ Our story</div><blockquote>{story.split(' ').map((w,i)=><span key={i}>{w} </span>)}</blockquote><p>Every base is churned in small batches. Real fruit, roasted nuts and cocoa cookies go into the blender. Six flavours, one heavy glass.</p></div>
  </section></>
 }

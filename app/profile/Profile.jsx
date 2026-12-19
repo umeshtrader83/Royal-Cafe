@@ -53,7 +53,7 @@ export default function Profile({name,email,rows,topic}){
  const live=useOrderUpdates(topic,active)
  const activity=rows.filter(r=>r.kind!=='order')
  return <div className="profile" onClick={action}>
-  <div className="profile-top"><a className="logo" href="/">CHURN<sup>®</sup></a>
+  <div className="profile-top"><a className="logo" href="/">Royal Cafe</a>
    <a href="/#menu">Back to menu</a><button disabled={busy} data-a="logout">Sign out</button></div>
   <h1>My profile</h1>
   <div className="profile-grid">

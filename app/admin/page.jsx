@@ -4,7 +4,7 @@ import {createClient} from '../../utils/supabase/server'
 import Dashboard from './Dashboard'
 import './admin.css'
 
-export const metadata={title:'Churn · Café administration',robots:{index:false}}
+export const metadata={title:'Royal Cafe · Café administration',robots:{index:false}}
 export default async function Admin(){
  const auth=createClient(await cookies())
  const {data:{user}}=await auth.auth.getUser()

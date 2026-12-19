@@ -1,4 +1,4 @@
-# Churn Kuwait
+# Royal Cafe Kuwait
 
 Next.js App Router, React, Supabase Auth and PostgreSQL. Supabase stores products, prices, inventory and account roles. The shopping bag stays in the browser. Customers sign in with Supabase Auth. Both roles use individual Supabase Auth accounts.
 
