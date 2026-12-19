@@ -23,6 +23,7 @@ module.exports=async function testApi(){
  const pending=await db.query("select role from public.cafe_users where id=$1",[admin.id])
  if(pending.rows[0].role!=='user')throw Error('Unexpected default role')
  await db.query("update public.cafe_users set role='admin' where id=$1",[admin.id])
+ let customerPassword="test123456"
  const server=http.createServer(async(req,res)=>{
   const path=req.url.split('?')[0]
   const actor=req.headers.authorization==='Bearer '+jwt?user:req.headers.authorization==='Bearer '+adminJwt?admin:null
@@ -34,9 +35,15 @@ module.exports=async function testApi(){
    res.end(JSON.stringify(value))
   }
   try{
-   if(path==='/auth/v1/user'&&actor)return send(actor)
+   if(path==='/auth/v1/user'&&actor){
+    if(req.method==='PUT'){
+     if(actor!==user||body.current_password!==customerPassword)return send({message:'Invalid password'},400)
+     customerPassword=body.password
+    }
+    return send(actor)
+   }
    if(path==='/auth/v1/logout')return send({})
-   if(['/auth/v1/signup','/auth/v1/token'].includes(path)&&[user.email,admin.email].includes(body.email)&&body.password==='test123456'){
+   if(['/auth/v1/signup','/auth/v1/token'].includes(path)&&[user.email,admin.email].includes(body.email)&&body.password===(body.email===user.email?customerPassword:'test123456')){
     return send({user:body.email===admin.email?admin:user,access_token:body.email===admin.email?adminJwt:jwt,refresh_token:'local',expires_in:3600,expires_at:exp,token_type:'bearer'})
    }
    if(path==='/rest/v1/rpc/cafe_store'){

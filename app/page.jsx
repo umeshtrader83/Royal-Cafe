@@ -7,12 +7,8 @@ import Catalog from './Catalog'
 import {Hero} from './Hero'
 import Dialogs from './Dialogs'
 
-async function api(action,body={}){
- const response=await fetch('/api/'+action,{method:'POST',headers:{'x-cafe':'1','Content-Type':'application/json'},body:JSON.stringify(body)})
- const data=await response.json()
- if(!response.ok)throw Error(data.error||'Request failed')
- return data
-}
+import {api} from './api-client'
+
 function observePage(){
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  const header=document.querySelector('header'),quote=document.querySelector('blockquote')
@@ -61,11 +57,13 @@ export default function Storefront(){
  function show(next){setNotice(null);setError('');setView(next)}
  function fail(e){setView(current=>current||'error');setError(e.message)}
  async function load(next){
+  if(next==='account'&&state.name)return location.assign('/profile')
   const user=await api('state')
   if(sync(user))return
   if(next==='checkout'&&cart.some(i=>!user.products.some(p=>p.id===i.id&&p.price===(i.base??flavors[i.id]?.[1])&&(p.stock===null||p.stock>=i.qty)))){show('bag');setError('Stock or pricing changed. Please review your bag.');return}
   if(next==='reviews')return show(next)
   if(!user.name){resume.current=next;return show('signin')}
+  if(next==='account')return location.assign('/profile')
   show(next)
  }
  useEffect(observePage,[state.products])
@@ -117,8 +115,6 @@ export default function Storefront(){
    case 'bag':case 'register':case 'signin':return show(a)
    case 'close':resume.current='account';return show('')
    case 'logout':await api(a);location.replace('/');return
-   case 'verify':await api(a,{id:x});return load('account')
-   case 'update':await api(a,{id:n,status:rest.join(' ')});return load('account')
   }
  }
  async function submit(e){
