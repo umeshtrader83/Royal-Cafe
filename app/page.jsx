@@ -38,6 +38,12 @@ export default function Storefront(){
  const [mode,setMode]=useState('Delivery')
  const [paused,setPaused]=useState(false)
  const [busy,setBusy]=useState(false)
+ const [notice,setNotice]=useState(null)
+ useEffect(()=>{
+  if(!notice)return
+  const timer=setTimeout(()=>setNotice(null),2200)
+  return ()=>clearTimeout(timer)
+ },[notice])
  const resume=useRef('account')
  const products=state.products||[]
  const chosen=products.find(p=>p.id===item.id)||products[0]
@@ -52,7 +58,7 @@ export default function Storefront(){
   }))
   return false
  }
- function show(next){setError('');setView(next)}
+ function show(next){setNotice(null);setError('');setView(next)}
  function fail(e){setView(current=>current||'error');setError(e.message)}
  async function load(next){
   const user=await api('state')
@@ -101,7 +107,9 @@ export default function Storefront(){
     const p=a==='add'?chosen:products.find(p=>p.id===n)
     const added=a==='add'?{...item,id:p.id}:fresh(n)
     if(p.stock!=null&&cart.filter(i=>i.id===p.id).reduce((q,i)=>q+i.qty,added.qty)>p.stock)throw Error('Not enough stock for this quantity.')
-    save([...cart,{...added,base:p.price,name:p.name}]);return show('bag')
+    save([...cart,{...added,base:p.price,name:p.name}])
+    setNotice({name:p.name,qty:added.qty})
+    return
    }
    case 'remove':return save(cart.filter((_,i)=>i!==n))
    case 'explore':setPaused(true);setItem(fresh(n));return go('shakes')
@@ -146,6 +154,7 @@ export default function Storefront(){
  <Header name={state.name} count={cart.reduce((n,i)=>n+i.qty,0)}/>
  {chosen?<Hero products={products} item={{...item,id:chosen.id,base:chosen.price}} {...{setItem,paused,setPaused,open:!!view}}/>:<main><h2>{state.products?'Menu temporarily unavailable':'Loading menu…'}</h2></main>}
  <Catalog products={products}/><Footer/>
+ <div role="status" className="bag-notice">{notice&&<span>{notice.qty} × {notice.name} added to bag</span>}</div>
  <Dialogs {...{view,state,cart,total,mode,error,busy}} close={()=>show('')}/>
  </div>
 }

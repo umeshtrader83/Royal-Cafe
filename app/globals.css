@@ -172,3 +172,6 @@ footer.night{margin:0}
 #content[aria-busy=true]{pointer-events:none;opacity:.7}
 
 #picker{flex-wrap:wrap}.card h3,.card p,#info p{overflow-wrap:anywhere}.card{display:flex;flex-direction:column}.card[hidden]{display:none}.controls{margin-top:auto}.display{flex:none;width:100%}
+
+.bag-notice{position:fixed;z-index:500;top:clamp(82px,10vh,110px);left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;pointer-events:none}
+.bag-notice span{display:block;background:#182e22;color:#fffaf0;padding:12px 20px;border-radius:24px;box-shadow:0 6px 24px #0002;font-size:14px;text-align:center}

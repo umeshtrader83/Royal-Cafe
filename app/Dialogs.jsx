@@ -28,7 +28,7 @@ export default function Dialogs({view,close,state,cart,total,mode,error,busy}){
   else dialog.close()
  },[view])
  const reg=view==='register'
- const titles={register:'Create account',signin:'Sign in',bag:'Your bag',account:'My account',checkout:mode,book:'Book a table',reviews:'Customer reviews',review:'Review Churn',subscribe:'You’re on the list',error:'Something went wrong'}
+ const titles={register:'Create account',signin:'Sign in',bag:'Your bag',account:'My account',checkout:'Checkout',book:'Book a table',reviews:'Customer reviews',review:'Review Churn',subscribe:'You’re on the list',error:'Something went wrong'}
  return <dialog ref={ref} onCancel={close} aria-labelledby="title">
  <Button className="close" action="close" aria-label="Close">×</Button>
  <div id="content" key={view} aria-busy={busy}><h2 id="title">{titles[view]}</h2>
@@ -41,12 +41,17 @@ export default function Dialogs({view,close,state,cart,total,mode,error,busy}){
  </>}
  {view==='bag'&&(cart.length?<>{cart.map((it,i)=><article key={i}><Description item={it}/>{!state.products?.some(p=>p.id===it.id&&(p.stock===null||p.stock>=it.qty))&&<strong>Unavailable · </strong>}<Button action={'remove '+i}>Remove</Button></article>)}
  <div className="group">{['Delivery','Pickup'].map(m=><Button key={m} action={m} className={mode===m?'dark':''}>{m}</Button>)}</div>
- <p>{mode==='Delivery'?'Delivery fee · 0.750 KD':'Pickup at Churn · Kuwait City'}</p><Button action="checkout" className="dark wide">Checkout · {money(total)}</Button></>:<><p>Your bag is empty.</p><Button action="menu" className="dark wide">Explore shakes</Button></>)}
+ <p>{mode==='Delivery'?'Delivery fee · 0.750 KD':'Pickup at Churn · Kuwait City'}</p><Button action="checkout" className="dark wide">Checkout · {money(total)}</Button><Button action="close" className="wide">Continue shopping</Button></>:<><p>Your bag is empty.</p><Button action="menu" className="dark wide">Explore shakes</Button></>)}
  {view==='account'&&<><p>{state.name}</p><Button action="account">Refresh</Button><Button action="logout">Sign out</Button>
  {!state.rows.length&&<p>No activity yet.</p>}{state.rows.map(r=><Record key={r.id} row={r} admin={state.admin}/>)}</>}
- {view==='checkout'&&<Form id="order" label={'Place order · '+money(total)}><Phone/>
+ {view==='checkout'&&<>
+ <article>{cart.map((it,i)=><div key={i}><Description item={it}/></div>)}
+ <p>{mode==='Delivery'?'Delivery fee · 0.750 KD':'Pickup at Churn · Kuwait City'}</p>
+ <strong>Total · {money(total)}</strong></article>
+ <Button action="bag">Edit bag</Button>
+ <Form id="order" label={'Place order · '+money(total)}><Phone/>
  {mode==='Delivery'&&<label>Area, block, street and building<input required name="address"/></label>}
- <label>Payment<select name="payment"><option>Cash</option><option value="tap" disabled={!state.online}>Tap · KNET / Card {state.online?'':'(unavailable)'}</option></select></label></Form>}
+ <label>Payment<select name="payment"><option>Cash</option><option value="tap" disabled={!state.online}>Tap · KNET / Card {state.online?'':'(unavailable)'}</option></select></label></Form></>}
  {view==='book'&&<><p>Kuwait City · One hour per booking</p><Form id="booking" label="Request table">
  <label>Date<input type="date" name="date" required/></label>
  <label>Time in Kuwait<select name="time">{Array.from({length:14},(_,i)=><option key={i}>{String(i+8).padStart(2,'0')+':00'}</option>)}</select></label>
